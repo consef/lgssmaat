@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ömer | LGS Matematik Çalışma Alanı</title>
+<style>
+:root{
+ color-scheme:light;
+ --bg:#f3f6fb;--line:#e2e8f0;--card:#ffffff;--ink:#17243a;
+ --blue:#173b67;--blue2:#245b91;--accent:#0f766e;--soft:#e8f2f5;
+ --muted:#66758a;--ok:#16845b;--no:#bd3d4b;--shadow:0 5px 18px rgba(23,48,78,.07);
+ --grid-line:rgba(23,59,103,.055);
+}
+[data-theme="dark"]{
+ color-scheme:dark;
+ --bg:#0f172a;--line:#263449;--card:#172235;--ink:#e5edf7;
+ --blue:#93c5fd;--blue2:#60a5fa;--accent:#2dd4bf;--soft:#1e2f47;
+ --muted:#94a3b8;--ok:#34d399;--no:#fb7185;--shadow:0 5px 18px rgba(0,0,0,.35);
+ --grid-line:rgba(148,163,184,.08);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+ background-size:24px 24px;
+}
+main{max-width:1080px;margin:0 auto;padding:0 22px 48px;background:transparent;min-height:100vh}
+h1{font-size:clamp(25px,3vw,34px);line-height:1.2;letter-spacing:-.7px;color:var(--blue);margin:0 0 8px}
+h2{font-size:22px;color:var(--blue);margin:18px 0 8px;letter-spacing:-.3px}
+h3{font-size:17px;color:var(--blue);margin:0 0 10px}
+p{margin:8px 0}
+a{color:var(--accent)}
+button{display:block;width:100%;text-align:left;font:600 14px/1.4 inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:7px 0;cursor:pointer;box-shadow:0 1px 2px rgba(15,35,60,.025);transition:.16s ease}
+button:hover{border-color:var(--blue2);background:var(--soft);transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8cb5d8;outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+button.main{background:var(--blue);color:#fff;border-color:var(--blue);text-align:center;font-weight:700}
+[data-theme="dark"] button.main{color:#0f172a}
+button.main:hover{background:var(--blue2)}
+button.ok{border-color:var(--ok);color:var(--ok);background:rgba(22,132,91,.12)}
+button.no{border-color:var(--no);color:var(--no);background:rgba(189,61,75,.12)}
+.q{font-size:19px;font-weight:650;line-height:1.6;margin:18px 0}
+p.s{background:var(--soft);padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;line-height:1.65}
+textarea,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:11px}
+textarea{width:100%;min-height:140px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.bar h1{font-size:21px;margin:0}
+.bar-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.bar-actions button{width:auto;margin:0;padding:8px 11px;text-align:center;font-size:13px}
+.session-chip{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:11px;color:var(--blue);white-space:nowrap}
+.menu{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);position:relative;z-index:6}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0;border-bottom:1px solid var(--line);padding-bottom:8px}
+.tabs button{width:auto;flex:1;margin:0;padding:10px 12px;text-align:center;font-size:13px;border-radius:9px}
+.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+[data-theme="dark"] .tabs .on{color:#0f172a}
+.primary-nav{display:flex;gap:9px;margin:8px 0 18px;padding:5px;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.primary-nav button{flex:1;width:auto;margin:0;text-align:center;border:1px solid transparent;background:transparent;box-shadow:none;font-weight:750}
+.primary-nav button.active{background:var(--card);color:var(--blue);border-color:var(--line);box-shadow:0 2px 7px rgba(20,48,80,.08)}
+.primary-nav button.bank-tab{background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;border-color:#0f766e;box-shadow:0 5px 14px rgba(15,118,110,.22)}
+.primary-nav button.bank-tab.active{background:linear-gradient(135deg,#115e59,#0f766e);color:#fff;outline:3px solid #99f6e4;outline-offset:1px}
+.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.topic-card{min-height:112px;text-align:left!important;padding:14px!important;border-radius:14px!important;border:1px solid var(--line)!important;background:var(--card)!important}
+.topic-card b{display:block;color:var(--blue);font-size:14px;margin-bottom:6px}
+.topic-card small{color:var(--muted);font-weight:500}
+.q-progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:12px 0}
+.q-progress span{display:block;height:100%;background:linear-gradient(90deg,#0f766e,#2dd4bf);transition:width .25s ease}
+.q-nav{display:flex;gap:9px;margin:14px 0}
+.q-nav button{flex:1;text-align:center;margin:0;min-height:48px}
+.q-nav .next-q{background:linear-gradient(135deg,#173b67,#0f766e);color:#fff;border:0;font-weight:800;box-shadow:0 5px 13px rgba(23,59,103,.18)}
+.q-nav .prev-q{background:var(--soft);color:var(--blue)}
+.answer-choice{min-height:52px;border-radius:12px!important;padding:14px 16px!important}
+.menu:not([hidden])~*{display:none}
+.list button{padding:10px 13px;margin:6px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}
+.metric strong{display:block;font-size:27px;color:var(--blue);line-height:1.25;font-weight:750}
+.metric span{font-size:12px;color:var(--muted);font-weight:600}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue2),var(--accent));border-radius:99px}
+.muted{color:var(--muted);font-size:13px}
+.pill{display:inline-block;background:var(--soft);color:var(--blue);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:750;letter-spacing:.35px}
+.answerbox{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:12px 0}
+.choice{min-height:48px}
+.quickgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quickgrid button{height:100%;margin:0;min-height:76px;border-radius:13px;padding:14px}
+.quickgrid button:before{content:"";display:block;width:25px;height:3px;background:var(--accent);border-radius:5px;margin-bottom:8px}
+.scratch-wrap{margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.scratch-wrap summary{padding:12px 14px;cursor:pointer;font-weight:700;color:var(--blue)}
+.scratch-tools{display:flex;gap:8px;padding:0 12px 10px;flex-wrap:wrap;align-items:center}
+.scratch-tools button{width:auto;margin:0;padding:6px 12px;font-size:12px}
+.scratch-canvas{display:block;width:100%;height:220px;touch-action:none;cursor:crosshair;border-top:1px solid var(--line);background-color:var(--card);background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:20px 20px}
+.logout-btn{border-color:var(--no);color:var(--no)}
+@media(min-width:760px){.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}main{padding-left:30px;padding-right:30px}}
+@media(max-width:480px){main{padding:0 15px 36px}.topic-grid{grid-template-columns:1fr}.primary-nav button{font-size:13px;padding:11px 7px}.quickgrid{grid-template-columns:1fr 1fr}.quickgrid button{font-size:13px;min-height:72px}.panel{padding:15px}.bar{padding:11px 0}.session-chip{display:none}}
+</style>
+</head><body><main id="m"></main>
+<script>
+const THEME_KEY="lgs_theme_v1";
+function applyTheme(t){
+ document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");
+ try{localStorage.setItem(THEME_KEY,t==="dark"?"dark":"light")}catch(e){}
+}
+function toggleTheme(){
+ const curr=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";
+ applyTheme(curr==="dark"?"light":"dark");
+ const btn=document.getElementById("themeToggleBtn");
+ if(btn)btn.textContent=curr==="dark"?"🌙":"☀️";
+}
+try{applyTheme(localStorage.getItem(THEME_KEY)||"light")}catch(e){applyTheme("light")}
+
+const D={
+"Çarpanlar ve katlar":[
+["24 ile 36 sayılarının EBOB’u kaçtır?","12","6","18","72","24 = 2³·3, 36 = 2²·3². Ortak: 2²·3 = 12."],
+["8 ile 12 sayılarının EKOK’u kaçtır?","24","4","48","96","2³·3 = 24."],
+["60 sayısının kaç farklı asal çarpanı vardır?","3","2","4","5","60 = 2²·3·5. Asallar: 2, 3, 5."],
+["Aşağıdaki sayı çiftlerinden hangisi aralarında asaldır?","8 ve 15","6 ve 9","10 ve 25","14 ve 21","8 ile 15’in 1’den başka ortak böleni yoktur."]],
+"Üslü ifadeler":[
+["2³ · 2⁴ işleminin sonucu nedir?","2⁷","2¹²","4⁷","4¹²","Tabanlar aynıysa üsler toplanır: 3 + 4 = 7."],
+["5⁻² kaça eşittir?","1/25","−25","−10","1/10","Negatif üs ters çevirir: 1/5² = 1/25."],
+["(3²)³ kaça eşittir?","3⁶","3⁵","3⁸","9⁶","Üssün üssünde üsler çarpılır."],
+["45000 sayısının bilimsel gösterimi hangisidir?","4,5 · 10⁴","45 · 10³","4,5 · 10³","0,45 · 10⁵","Katsayı 1 ile 10 arasında olmalı (10 hariç)."]],
+"Kareköklü ifadeler":[
+["√144 kaçtır?","12","14","72","11","12 · 12 = 144."],
+["√50 ifadesinin eşiti hangisidir?","5√2","2√5","25√2","10√5","√50 = √(25·2) = 5√2."],
+["√3 · √12 işleminin sonucu kaçtır?","6","√15","36","4","√36 = 6."],
+["√40 hangi iki tam sayı arasındadır?","6 ile 7","5 ile 6","7 ile 8","19 ile 21","36 < 40 < 49."]],
+"Veri analizi":[
+["Daire grafiğinde %25’lik dilimin merkez açısı kaç derecedir?","90","25","45","100","360’ın dörtte biri 90’dır."],
+["200 öğrencinin %30’u kaç kişidir?","60","30","70","140","200 · 30 / 100 = 60."],
+["Zaman içindeki değişimi göstermek için en uygun grafik hangisidir?","Çizgi grafiği","Daire grafiği","Sıklık tablosu","Resim grafiği","Çizgi grafiği artış ve azalışı gösterir."],
+["40 kişilik sınıfı gösteren daire grafiğinde 72°’lik dilim kaç kişidir?","8","10","12","72","72/360 = 1/5 ve 40/5 = 8."]],
+"Olasılık":[
+["Bir zar atılıyor. Çift sayı gelme olasılığı nedir?","1/2","1/3","1/6","2/3","2, 4, 6: 3/6 = 1/2."],
+["3 kırmızı, 5 mavi top olan torbadan kırmızı çekme olasılığı nedir?","3/8","3/5","5/8","1/3","Toplam 8 topun 3’ü kırmızı."],
+["İmkânsız bir olayın olasılığı kaçtır?","0","1","1/2","−1","Hiç gerçekleşemez."],
+["Bir zarda 4’ten büyük sayı gelme olasılığı nedir?","1/3","1/2","2/3","1/6","5 ve 6: 2/6 = 1/3."]],
+"Cebir ve özdeşlikler":[
+["(x + 3)² açılımı hangisidir?","x² + 6x + 9","x² + 9","x² + 3x + 9","x² + 6x + 6","(a+b)² = a² + 2ab + b²."],
+["x² − 25 ifadesinin çarpanları hangisidir?","(x−5)(x+5)","(x−5)²","(x+5)²","(x−25)(x+1)","İki kare farkı."],
+["2x(x − 4) ifadesinin eşiti nedir?","2x² − 8x","2x² − 4","2x − 8x","2x² + 8x","2x her terimle çarpılır."],
+["101² − 99² işleminin sonucu kaçtır?","400","4","200","40","(101−99)(101+99) = 2 · 200."]],
+"Denklem, eğim, eşitsizlik":[
+["3x − 7 = 11 ise x kaçtır?","6","4","5","18","3x = 18, x = 6."],
+["y = 2x + 5 doğrusunun eğimi kaçtır?","2","5","−2","1/2","x’in katsayısı eğimdir."],
+["−2x > 8 eşitsizliğinin çözümü hangisidir?","x < −4","x > −4","x < 4","x > 4","Negatife bölünce yön değişir."],
+["y = 3x − 6 doğrusu x eksenini hangi noktada keser?","(2, 0)","(0, −6)","(−2, 0)","(6, 0)","y = 0 için 3x = 6."]],
+"Üçgenler ve geometri":[
+["Dik kenarları 6 ve 8 olan üçgenin hipotenüsü kaçtır?","10","12","14","100","6² + 8² = 100 = 10²."],
+["İki kenarı 4 ve 9 olan üçgenin üçüncü kenarı hangisi olabilir?","7","4","5","13","Üçüncü kenar 5 ile 13 arasında olmalı."],
+["Benzerlik oranı 2/3 olan iki üçgenin küçüğünde bir kenar 8 ise büyüğünde karşılığı kaçtır?","12","10","16","18","8 · 3/2 = 12."],
+["(2, 3) noktasının y eksenine göre yansıması nedir?","(−2, 3)","(2, −3)","(−2, −3)","(3, 2)","y eksenine göre yansımada x işaret değiştirir."]]
+};
+const N=[
+[["48 cm ve 72 cm’lik iki kurdele, hiç artmadan eşit ve en uzun parçalara ayrılıyor. Toplam kaç parça olur?","5","24","6","12","EBOB = 24. 48/24 + 72/24 = 5."],
+["İki otobüs duraktan 12 ve 18 dakikada bir kalkıyor. 08.00’de birlikte kalktılar. Sonraki ortak kalkış kaçtadır?","08.36","08.30","08.24","09.12","EKOK(12, 18) = 36 dakika."]],
+[["Bir kaptaki 2⁵ bakteri her saat iki katına çıkıyor. 4 saat sonra kaç bakteri olur?","2⁹","2²⁰","2⁸","4⁹","2⁵ · 2⁴ = 2⁹."],
+["8 GB’lık boş belleğe her biri 2⁴ MB olan kaç fotoğraf sığar? (1 GB = 2¹⁰ MB)","2⁹","2⁷","2⁶","2¹⁴","8 GB = 2³ · 2¹⁰ = 2¹³ MB. 2¹³ / 2⁴ = 2⁹."]],
+[["Alanı 196 m² olan kare bahçenin çevresine bir sıra tel çekilecek. Kaç metre tel gerekir?","56","14","49","98","Kenar √196 = 14, çevre 4 · 14 = 56."],
+["Kenarları √75 cm ve √27 cm olan dikdörtgenin alanı kaç cm²’dir?","45","√102","35","55","5√3 · 3√3 = 45."]],
+[["32 kişilik A sınıfının daire grafiğinde futbol 90°’dir. 50 kişilik B sınıfının %20’si futbol seçmiştir. Futbol seçenlerin farkı kaçtır?","2","18","8","10","A: 32/4 = 8. B: 50 · 20/100 = 10."],
+["Bir ürünün fiyatı grafikte 80 TL’den 100 TL’ye çıkıyor. Artış yüzde kaçtır?","25","20","80","125","Artış 20 TL; 20/80 = %25."]],
+[["Torbada 4 kırmızı, 6 mavi top var. Kırmızı çekme olasılığı 1/2 olsun diye kaç kırmızı top eklenmeli?","2","1","6","4","6 kırmızı, 6 mavi olmalı."],
+["1’den 20’ye kadar numaralı kartlardan biri çekiliyor. Asal sayı gelme olasılığı nedir?","2/5","9/20","1/2","7/20","8 asal var: 8/20 = 2/5."]],
+[["Kenarı x olan kare kartondan kenarı 3 olan kare kesiliyor. Kalan alan hangisidir?","(x−3)(x+3)","(x−3)²","x² − 6","x² − 3x","x² − 9 iki kare farkıdır."],
+["Kenarları x+5 ve x+2 olan dikdörtgen halının alanı hangisidir?","x² + 7x + 10","x² + 10","x² + 7x + 7","2x + 7","Her terim her terimle çarpılır."]],
+[["Taksinin açılışı 40 TL, her kilometresi 25 TL’dir. 240 TL ödeyen kaç km gitmiştir?","8","9","10","6","40 + 25x = 240, x = 8."],
+["500 TL’si olan Ece tanesi 60 TL’lik kitaplardan en fazla kaç tane alabilir?","8","9","7","6","60x ≤ 500 olduğundan x en fazla 8."]],
+[["10 m’lik merdivenin ayağı duvardan 6 m uzakta. Merdiven duvarda kaç metre yükseğe ulaşır?","8","4","7","9","10² − 6² = 64."],
+["Boyu 1,5 m olan birinin gölgesi 2 m iken gölgesi 12 m olan ağacın boyu kaç metredir?","9","16","11,5","8","1,5/2 = h/12, h = 9."]]
+];
+const NOTE_MAP={
+ "Çarpanlar ve katlar":"EBOB ortak asalların küçük üslüsü; EKOK tüm asalların büyük üslüsüdür. Aralarında asal sayıların EBOB’u 1’dir.",
+ "Üslü ifadeler":"aᵐ·aⁿ = aᵐ⁺ⁿ, aᵐ/aⁿ = aᵐ⁻ⁿ, (aᵐ)ⁿ = aᵐⁿ, a⁻ⁿ = 1/aⁿ. Bilimsel gösterimde katsayı 1 ≤ a < 10 olur.",
+ "Kareköklü ifadeler":"√(a²·b) = a√b, √a·√b = √(ab). Toplama ve çıkarma için kök içleri aynı olmalıdır.",
+ "Veri analizi":"Daire grafiğinde bütün 360° (%100) kabul edilir. Değişimi göstermek için çizgi grafiği, karşılaştırma için sütun grafiği kullanılır.",
+ "Olasılık":"Olasılık = istenen durum / tüm durum. Değer her zaman 0 ile 1 arasındadır. Tümleyen: P(A') = 1 − P(A).",
+ "Cebir ve özdeşlikler":"(a±b)² = a² ± 2ab + b². İki kare farkı: a² − b² = (a−b)(a+b).",
+ "Denklem, eğim, eşitsizlik":"y = mx + n doğrusunda eğim m’dir. Eşitsizlik negatif sayıyla çarpılır veya bölünürse yön değiştirir.",
+ "Üçgenler ve geometri":"Pisagor: a² + b² = c². Üçgen eşitsizliği: |a−b| < c < a+b. Benzer üçgenlerde karşılıklı kenarlar orantılıdır.",
+ "Eşitsizlikler":"Küçüktür (<), büyüktür (>), küçük eşittir (≤), büyük eşittir (≥). Negatif sayı ile çarpma veya bölmede eşitsizlik yön değiştirir.",
+ "Dönüşüm geometrisi":"Öteleme: şeklin boyutu ve yönü değişmez. Yansıma: x eksenine göre y, y eksenine göre x işaret değiştirir. 180° dönmede (x,y) → (−x,−y).",
+ "Geometrik cisimler":"Dik prizma hacmi = Taban alanı × yükseklik. Yanal alan = Taban çevresi × yükseklik. Küp hacmi = a³. Daire alanı = πr²."
+};
+const note={},fresh=[];
+Object.keys(D).forEach((t,i)=>{if(N[i]){D[t].push(...N[i]);fresh.push(...N[i].map(q=>({t,q})))}note[t]=NOTE_MAP[t]||"Temel kuralları ve örnek çözümleri incele."});
+
+const svg=c=>'<svg viewBox="0 0 220 130" width="100%" style="max-width:320px;display:block;margin:8px auto" fill="none" stroke="currentColor" stroke-width="1.6" font-size="11">'+c+'</svg>';
+const tx=(x,y,s)=>'<text x="'+x+'" y="'+y+'" fill="currentColor" stroke="none">'+s+'</text>';
+const F=[
+["Veri analizi",["Tabloya göre günlük ortalama kaç soru çözülmüştür?","11","10","12","44","(8+12+10+14)/4 = 11.",'<table border="1" cellpadding="6" style="border-collapse:collapse;margin:8px auto"><tr><th>Pzt</th><th>Sal</th><th>Çar</th><th>Per</th></tr><tr><td>8</td><td>12</td><td>10</td><td>14</td></tr></table>']],
+["Veri analizi",["Grafiğe göre Ece’nin okuduğu kitaplar toplamın yüzde kaçıdır?","50","9","33","45","9/18 = %50.",svg('<path d="M30 100V52h30v48M85 100V28h30v72M140 100V76h30v24M20 100H190"/>'+tx(34,116,"Ali 6")+tx(88,116,"Ece 9")+tx(142,116,"Can 3"))]],
+["Veri analizi",["Daire grafiğinde A grubunun merkez açısı 144°’dir. Toplam 50 kişi olduğuna göre A grubunda kaç kişi vardır?","20","14","25","30","144/360 = 2/5 ve 50 · 2/5 = 20.",svg('<circle cx="110" cy="65" r="46"/><path d="M110 65V19M110 65L137 102" fill="currentColor"/><path d="M110 19A46 46 0 0 1 137 102L110 65Z" fill="currentColor" fill-opacity=".22"/>'+tx(120,58,"A 144°")+tx(74,70,"B"))]],
+["Üçgenler ve geometri",["Şekildeki dik üçgende x kaçtır?","13","17","12","15","5² + 12² = 169 = 13².",svg('<path d="M30 20V95H180Z M30 83h12v12"/>'+tx(12,62,"5")+tx(100,112,"12")+tx(108,50,"x"))]],
+["Üçgenler ve geometri",["Şekildeki ikizkenar üçgende tepe açısı 50° ise taban açısı x kaç derecedir?","65°","50°","75°","130°","(180° − 50°) / 2 = 65°.",svg('<path d="M110 18L45 106H175Z"/><path d="M74 62l8 4M146 62l-8 4"/>'+tx(102,42,"50°")+tx(62,100,"x")+tx(152,100,"x"))]],
+["Olasılık",["Eş dilimli çark çevriliyor. Taralı dilime gelme olasılığı nedir?","3/8","3/5","5/8","1/3","8 dilimin 3’ü taralı.",svg('<path d="M100 60V10A50 50 0 0 1 150 60Z M100 60H150A50 50 0 0 1 135 95Z" fill="currentColor" fill-opacity=".35"/><circle cx="100" cy="60" r="50"/><path d="M50 60H150M100 10V110M65 25L135 95M135 25L65 95"/>')]],
+["Denklem, eğim, eşitsizlik",["Şekildeki doğrunun eğimi kaçtır?","2","4","1/2","6","(6−2)/(2−0) = 2.",svg('<path d="M40 5V105H190M40 75L100 15"/>'+tx(8,79,"(0, 2)")+tx(106,18,"(2, 6)"))]],
+["Cebir ve özdeşlikler",["Kenarı x+2 olan karenin alanı hangisidir?","x² + 4x + 4","x² + 4","x² + 2x + 4","4x + 8","Dört parçanın toplamı: x² + 2x + 2x + 4.",svg('<path d="M50 15h100v96H50z M120 15v96M50 82h100"/>'+tx(82,12,"x")+tx(132,12,"2")+tx(38,52,"x")+tx(38,99,"2"))]],
+["Geometrik cisimler",["Şekildeki dikdörtgenler prizmasının hacmi kaç cm³’tür?","120","60","48","15","Hacim = 4 × 5 × 6 = 120 cm³.",svg('<path d="M50 45h90v55H50zM50 45l25-20h90l-25 20M140 100l25-20V25"/>'+tx(88,116,"6 cm")+tx(168,58,"5 cm")+tx(50,28,"4 cm"))]]
+];
+const figs=F.map(([t,q])=>{if(!D[t])D[t]=[];D[t].push(q);return{t,q}});
+
+const EXTRA={
+"Çarpanlar ve katlar":[
+["84 ve 126 sayılarının EBOB’u kaçtır?","42","21","14","63","84=2²·3·7 ve 126=2·3²·7. Ortak çarpanların en büyük çarpımı 2·3·7=42."],
+["18 ve 30 dakikada bir çalan iki zil saat 09.00’da birlikte çalıyor. Yeniden birlikte saat kaçta çalar?","10.30","09.48","10.00","11.00","EKOK(18,30)=90 dakikadır. 09.00+90 dakika=10.30."],
+["72 sayısının pozitif bölen sayısı kaçtır?","12","8","10","14","72=2³·3². Bölen sayısı (3+1)(2+1)=12."],
+["Bir sayı 6 ve 8 ile tam bölünebiliyor. Bu koşulu sağlayan en küçük pozitif sayı kaçtır?","24","12","36","48","En küçük ortak kat EKOK(6,8)=24."],
+["Aşağıdakilerden hangisi 90 sayısının asal çarpanlarına ayrılmış hâlidir?","2·3²·5","2²·3·5","2·3·5²","3²·5²","90=2·45=2·3²·5."]
+],
+"Üslü ifadeler":[
+["3⁴ · 3² / 3³ işleminin sonucu hangisidir?","3³","3⁹","3²","3⁶","Aynı tabanda çarparken üsler toplanır, bölerken çıkarılır: 4+2−3=3."],
+["0,00056 sayısının bilimsel gösterimi hangisidir?","5,6·10⁻⁴","56·10⁻⁵","5,6·10⁴","0,56·10⁻³","Virgül dört basamak sağa kaydırılır: 5,6·10⁻⁴."],
+["(−2)⁴ + (−2)³ işleminin sonucu kaçtır?","8","24","−8","−24","16+(−8)=8."],
+["5⁰ + 2³ işleminin sonucu kaçtır?","9","8","10","13","Sıfırıncı kuvvet 1’dir. 1+8=9."],
+["10⁶ sayısı 10³ sayısının kaç katıdır?","1000","100","10","10000","10⁶/10³=10³=1000."]
+],
+"Kareköklü ifadeler":[
+["√180 ifadesinin sadeleşmiş hâli hangisidir?","6√5","3√20","9√2","5√6","√180=√(36·5)=6√5."],
+["3√8 + 2√18 işleminin sonucu kaçtır?","12√2","5√26","6√2","10√2","3·2√2 + 2·3√2 = 6√2+6√2=12√2."],
+["√7 sayısı hangi iki ardışık tam sayı arasındadır?","2 ile 3","3 ile 4","1 ile 2","4 ile 5","4<7<9 olduğundan 2<√7<3."],
+["√12 · √3 işleminin sonucu kaçtır?","6","3√15","√15","12","√36=6."],
+["Alanı 72 cm² olan dikdörtgenin kenarları √8 cm ve √a cm’dir. a kaçtır?","648","162","81","324","√8·√a=72 olduğundan √(8a)=72. 8a=5184 ve a=648."]
+],
+"Veri analizi":[
+["Bir veri grubunda 4, 6, 6, 8, 11 sayıları vardır. Aritmetik ortalama kaçtır?","7","6","8","9","Toplam 35, veri sayısı 5. Ortalama 35/5=7."],
+["Bir sınıfta 12 öğrenci basketbol, 8 öğrenci voleybol seçmiştir. Basketbol seçenlerin tüm sınıfa oranı yüzde kaçtır?","%60","%40","%50","%75","Toplam 20 öğrenci vardır. 12/20=%60."],
+["Bir çizgi grafiğinde pazartesi 18, salı 24 kitap okunmuştur. Artış kaç kitaptır?","6","8","12","42","24−18=6."],
+["Bir daire grafiğinde 120°’lik bölüm 30 öğrenciyi gösteriyor. Grafiğin tamamı kaç öğrencidir?","90","60","75","120","120° dairenin üçte biridir. Toplam 30·3=90."],
+["2, 5, 5, 7, 9 veri grubunun tepe değeri (modu) kaçtır?","5","2","7","9","En sık görülen değer 5’tir."]
+],
+"Olasılık":[
+["Bir torbada 5 sarı, 3 yeşil ve 2 mavi bilye vardır. Rastgele seçilen bilyenin yeşil olma olasılığı kaçtır?","3/10","1/5","1/2","3/5","Toplam 10 bilyenin 3’ü yeşildir."],
+["Adil bir madeni para iki kez atılıyor. İkisinin de tura gelme olasılığı kaçtır?","1/4","1/2","3/4","1/8","Olası dört eş durumdan yalnızca TT istenen durumdur."],
+["1’den 12’ye kadar numaralı kartlardan biri seçiliyor. 3’ün katı gelme olasılığı kaçtır?","1/3","1/4","1/2","3/4","3, 6, 9, 12 olmak üzere 4 uygun durum vardır. 4/12=1/3."],
+["Bir zar atıldığında asal sayı gelme olasılığı kaçtır?","1/2","1/3","2/3","1/6","Asal yüzler 2, 3 ve 5’tir. 3/6=1/2."],
+["Olasılığı 0,35 olan bir olayın gerçekleşmeme olasılığı kaçtır?","0,65","0,35","1,35","0,75","Tümleyen olayın olasılığı 1−0,35=0,65."]
+],
+"Cebir ve özdeşlikler":[
+["(2x−3)(2x+3) ifadesinin açılımı hangisidir?","4x²−9","4x²+9","4x²−12x+9","2x²−9","İki kare farkı: (2x)²−3²=4x²−9."],
+["3a + 2(a−4) ifadesinin sadeleşmiş hâli hangisidir?","5a−8","5a−4","a−8","5a+8","Parantez açılır: 3a+2a−8=5a−8."],
+["x²+10x+25 ifadesi hangi çarpanlara ayrılmış biçime eşittir?","(x+5)²","(x−5)²","(x+25)(x+1)","(x+10)²","Tam kare özdeşliği: x²+2·x·5+5²."],
+["Bir kenarı (x+4) cm olan karenin alanını veren cebirsel ifade hangisidir?","x²+8x+16","x²+4x+16","x²+16","2x+8","Alan=(x+4)²=x²+8x+16."],
+["5x−2y+3x+y ifadesinin sadeleşmiş hâli hangisidir?","8x−y","8x+y","2x−y","8xy","Benzer terimler toplanır: 5x+3x=8x ve −2y+y=−y."]
+],
+"Denklem, eğim, eşitsizlik":[
+["4x+9=29 denkleminin çözümü kaçtır?","5","4","6","8","4x=20 olduğundan x=5."],
+["y=−3x+7 doğrusunun eğimi kaçtır?","−3","7","3","−7","y=mx+n biçiminde eğim x’in katsayısıdır."],
+["5−2x≤11 eşitsizliğinin çözümü hangisidir?","x≥−3","x≤−3","x≥3","x≤3","−2x≤6. Negatif sayıya bölünürken eşitsizlik yön değiştirir."],
+["Bir taksi açılış için 25 TL, her kilometre için 12 TL almaktadır. x km yolun ücretini veren ifade hangisidir?","12x+25","25x+12","12x−25","37x","Sabit ücret 25 TL, kilometre başına 12 TL’dir."],
+["(2,−1) noktasından geçen ve eğimi 3 olan doğrunun denklemi hangisidir?","y=3x−7","y=3x+7","y=−3x+5","y=x−3","y=3x+b. Nokta yerine yazılır: −1=6+b, b=−7."]
+],
+"Üçgenler ve geometri":[
+["Bir üçgenin iç açılarından ikisi 45° ve 65° ise üçüncü açı kaç derecedir?","70°","80°","90°","60°","Üçgenin iç açıları toplamı 180°’dir. 180−110=70°."],
+["Kenar uzunlukları 5 cm ve 8 cm olan bir üçgende üçüncü kenarın alabileceği tam sayı değerlerinin toplamı kaçtır?","72","35","28","42","Üçüncü kenar 3 ile 13 arasında tam sayı olabilir: 4,5,6,7,8,9,10,11,12. Toplam 72."],
+["Dik üçgende dik kenarlar 9 cm ve 12 cm ise hipotenüs kaç cm’dir?","15","18","21","14","Pisagor: √(9²+12²)=√225=15."],
+["Benzer iki üçgende karşılıklı kenarların oranı 3/5’tir. Küçük üçgendeki 9 cm’lik kenarın büyük üçgendeki karşılığı kaç cm’dir?","15","12","18","20","9·5/3=15."],
+["Bir üçgenin dış açısı 125° ve bu dış açıya komşu olmayan iç açılarından biri 55° ise diğer iç açı kaç derecedir?","70°","60°","80°","75°","Dış açı, kendisine komşu olmayan iki iç açının toplamıdır. 125−55=70°."]
+],
+"Eşitsizlikler":[
+["3x+2<14 eşitsizliğini sağlayan en büyük tam sayı x kaçtır?","3","4","5","2","3x<12, x<4. En büyük tam sayı 3."],
+["−4x≥20 eşitsizliğinin çözümü hangisidir?","x≤−5","x≥−5","x≤5","x≥5","−4’e bölünürken yön değişir: x≤−5."],
+["Bir sayının 7 fazlası 20’den küçüktür. Bu durumu gösteren eşitsizlik hangisidir?","x+7<20","x−7<20","7x<20","x+20<7","Sayı x ise 7 fazlası x+7’dir."],
+["2≤x<6 koşulunu sağlayan kaç tam sayı vardır?","4","3","5","6","Tam sayılar 2, 3, 4, 5 olmak üzere 4 tanedir."],
+["Bir kalem 8 TL’dir. En fazla 50 TL’si olan biri x kalem alırsa bunu gösteren eşitsizlik hangisidir?","8x≤50","8x≥50","x+8≤50","50x≤8","Toplam ücret 8x olup 50 TL’yi aşmamalıdır."]
+],
+"Dönüşüm geometrisi":[
+["A(3,−2) noktasının x eksenine göre yansıması hangisidir?","(3,2)","(−3,−2)","(−3,2)","(2,3)","x eksenine göre yansımada y koordinatının işareti değişir."],
+["B(−4,5) noktasının y eksenine göre yansıması hangisidir?","(4,5)","(−4,−5)","(4,−5)","(5,−4)","y eksenine göre yansımada x koordinatının işareti değişir."],
+["Bir şekil 4 birim sağa ötelenirse her noktanın hangi koordinatı 4 artar?","x","y","Her ikisi","Hiçbiri","Sağa ötelemede x koordinatı artar."],
+["Orijin etrafında 180° döndürülen (2,−3) noktası hangi noktaya gider?","(−2,3)","(2,3)","(−2,−3)","(3,−2)","180° dönmede (x,y) noktası (−x,−y) olur."],
+["Bir şeklin yansıması sonucunda aşağıdakilerden hangisi kesinlikle korunur?","Uzunluklar","Yön","Noktaların koordinat işaretleri","Şeklin bulunduğu bölge","Yansıma izometridir; uzunluk ve açı ölçüleri korunur."]
+],
+"Geometrik cisimler":[
+["Ayrıt uzunluğu 4 cm olan küpün hacmi kaç cm³’tür?","64","16","48","32","Küp hacmi a³=4³=64."],
+["Taban alanı 18 cm² ve yüksekliği 7 cm olan prizmanın hacmi kaç cm³’tür?","126","25","63","144","Prizma hacmi=taban alanı·yükseklik=18·7=126."],
+["Yarıçapı 3 cm olan dairenin alanı kaç cm²’dir? (π=3 alınız)","27","18","9","36","Daire alanı πr²=3·9=27."],
+["Ayrıtları 2, 3 ve 5 cm olan dikdörtgenler prizmasının hacmi kaç cm³’tür?","30","10","25","60","Hacim=2·3·5=30."],
+["Taban çevresi 20 cm, yüksekliği 6 cm olan dik dairesel olmayan bir dik prizmanın yanal alanı kaç cm²’dir?","120","26","60","100","Dik prizmanın yanal alanı=taban çevresi·yükseklik=20·6=120."]
+]
+};
+Object.entries(EXTRA).forEach(([topic,questions])=>{
+ if(!D[topic])D[topic]=[];
+ D[topic].push(...questions);
+ if(!note[topic])note[topic]=NOTE_MAP[topic]||"Temel kuralları ve örnek çözümleri incele.";
+});
+
+const AUTH_KEY="lgs_platform_accounts_v2";
+const SESSION_KEY="lgs_platform_session_v2";
+function readAccounts(){try{return JSON.parse(localStorage.getItem(AUTH_KEY)||"{}")}catch(e){return {}}}
+function writeAccounts(a){try{localStorage.setItem(AUTH_KEY,JSON.stringify(a))}catch(e){}}
+function getSession(){
+ try{
+  const s=JSON.parse(sessionStorage.getItem(SESSION_KEY)||localStorage.getItem(SESSION_KEY)||"null");
+  if(!s||!s.username)return null;
+  return readAccounts()[s.username]?s:null;
+ }catch(e){return null}
+}
+function logout(){
+ sessionStorage.removeItem(SESSION_KEY);
+ localStorage.removeItem(SESSION_KEY);
+ location.reload();
+}
+async function hashPass(password){
+ if(crypto&&crypto.subtle){
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(password));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+ }
+ return "plain:"+password;
+}
+
+const activeSession=getSession();
+const STORAGE_KEY="lgs1_"+(activeSession?activeSession.username:"guest");
+let S={t:{},w:[],g:{},e:[],h:[],xp:0,recovered:0,custom:[],issues:[],fav:[],daily:{},plan:{},profile:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S))}catch(e){}};
+
+const all=Object.entries(D).flatMap(([t,a])=>a.map(q=>({t,q})));
+(S.custom||[]).forEach(item=>{
+ if(item&&item.t&&Array.isArray(item.q)&&item.q.length>=5){
+  if(!D[item.t])D[item.t]=[];
+  D[item.t].push(item.q);
+  all.push({t:item.t,q:item.q});
+ }
+});
+
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()-n);return d.toLocaleDateString("sv")};
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=s=>()=>(s=s*48271%2147483647)/2147483647;
+
+let clock=null, activeTimer=null;
+function stopTimers(){if(clock){clearInterval(clock);clock=null}if(activeTimer){clearInterval(activeTimer);activeTimer=null}}
+
+const m=document.getElementById("m");
+function el(tag,text,cls,fn,parent=m){const e=document.createElement(tag);if(text!==undefined&&text!==null)e.textContent=text;if(cls)e.className=cls;if(fn)e.onclick=fn;parent.append(e);return e}
+function head(cls,parent=m){const d=document.createElement("div");d.className=cls;parent.append(d);return d}
+function go(label,fn,box=m,cls=""){const b=el("button",label,cls,fn,box);return b}
+function field(label,type="number",value=""){
+ const l=el("label",label);
+ const i=document.createElement("input");
+ i.type=type;i.value=value;
+ i.style.cssText="display:block;width:100%;margin:4px 0 8px";
+ l.append(i);return i;
+}
+function xfield(label,type="text",value=""){
+ const l=el("label",label);
+ const i=document.createElement("input");
+ i.type=type;i.value=value;
+ i.style.cssText="display:block;width:100%;margin:5px 0 12px";
+ l.append(i);return i;
+}
+function xarea(label,value=""){
+ const l=el("label",label);
+ const a=document.createElement("textarea");
+ a.value=value;
+ a.style.cssText="display:block;width:100%;min-height:90px;margin:5px 0 12px";
+ l.append(a);return a;
+}
+function panel(title,body){
+ const d=el("section","","panel");
+ el("h3",title,null,null,d);
+ const p=document.createElement("div");p.innerHTML=body;d.append(p);
+ return d;
+}
+
+function attachScratchpad(parent){
+ const det=document.createElement("details");
+ det.className="scratch-wrap";
+ const sum=document.createElement("summary");
+ sum.textContent="✏️ Kareli defter / çözüm karalama alanı";
+ det.append(sum);
+ const tools=document.createElement("div");
+ tools.className="scratch-tools";
+ let color="#173b67",size=2.5,erasing=false;
+ const colors=[["Mavi","#173b67"],["Kırmızı","#bd3d4b"],["Yeşil","#0f766e"]];
+ colors.forEach(([name,hex])=>{
+  const b=document.createElement("button");
+  b.textContent=name;b.style.color=hex;
+  b.onclick=()=>{erasing=false;color=hex;size=2.5};
+  tools.append(b);
+ });
+ const eraser=document.createElement("button");eraser.textContent="Silgi";
+ eraser.onclick=()=>{erasing=true;size=16};
+ const clearBtn=document.createElement("button");clearBtn.textContent="Temizle";
+ tools.append(eraser,clearBtn);
+ det.append(tools);
+
+ const canvas=document.createElement("canvas");
+ canvas.className="scratch-canvas";
+ det.append(canvas);
+ parent.append(det);
+
+ const ctx=canvas.getContext("2d");
+ let drawing=false,resized=false;
+ function resizeCanvas(){
+  if(resized)return;
+  const rect=canvas.getBoundingClientRect();
+  if(!rect.width)return;
+  const dpr=window.devicePixelRatio||1;
+  canvas.width=Math.round(rect.width*dpr);
+  canvas.height=Math.round(220*dpr);
+  ctx.scale(dpr,dpr);
+  ctx.lineCap="round";ctx.lineJoin="round";
+  resized=true;
+ }
+ det.addEventListener("toggle",()=>{if(det.open)resizeCanvas()});
+ const getPos=e=>{
+  const r=canvas.getBoundingClientRect();
+  const pt=e.touches?e.touches[0]:e;
+  return {x:pt.clientX-r.left,y:pt.clientY-r.top};
+ };
+ const start=e=>{
+  resizeCanvas();drawing=true;
+  const p=getPos(e);
+  ctx.beginPath();ctx.moveTo(p.x,p.y);
+ };
+ const move=e=>{
+  if(!drawing)return;
+  e.preventDefault();
+  const p=getPos(e);
+  ctx.globalCompositeOperation=erasing?"destination-out":"source-over";
+  ctx.strokeStyle=document.documentElement.getAttribute("data-theme")==="dark"&&color==="#173b67"?"#e5edf7":color;
+  ctx.lineWidth=size;
+  ctx.lineTo(p.x,p.y);ctx.stroke();
+ };
+ const end=()=>{drawing=false};
+ canvas.addEventListener("mousedown",start);
+ canvas.addEventListener("mousemove",move);
+ window.addEventListener("mouseup",end);
+ canvas.addEventListener("touchstart",start,{passive:false});
+ canvas.addEventListener("touchmove",move,{passive:false});
+ window.addEventListener("touchend",end);
+ clearBtn.onclick=()=>{ctx.clearRect(0,0,canvas.width,canvas.height)};
+}
+
+function normalizeExamEntry(e){
+ if(typeof e==="string"){
+  const parts=e.split(": ");
+  const net=parseFloat((parts[1]||"0").replace(/[^0-9.-]/g,""))||0;
+  return {date:parts[0]||"Tarih yok",correct:null,wrong:null,blank:null,total:20,net,source:e.includes("kâğıt")||e.includes("manuel")?"manuel":"deneme"};
+ }
+ return {
+  date:e.date||"Tarih yok",
+  correct:e.correct??null,
+  wrong:e.wrong??null,
+  blank:e.blank??null,
+  total:e.total??20,
+  net:Number(e.net||0),
+  source:e.source||"deneme"
+ };
+}
+function examsNormalized(){return (S.e||[]).map(normalizeExamEntry)}
+
+function stats(){
+ const topic=Object.values(S.t||{}).reduce((a,v)=>[a+(v[0]||0),a+(v[1]||0)],[0,0]);
+ const total=topic[0]+topic[1],accuracy=total?Math.round(topic[0]/total*100):0;
+ const today=(S.g||{})[day()]||0;
+ let streak=0,offset=0;
+ while((S.g||{})[day(offset)]>0){streak++;offset++}
+ return {correct:topic[0],wrong:topic[1],total,accuracy,today,streak};
+}
+function xpState(){
+ S.xp=Math.max(0,Number(S.xp)||0);
+ const level=Math.floor(S.xp/100)+1;
+ return {xp:S.xp,level,into:S.xp%100,next:100-(S.xp%100)};
+}
+function awardXP(correct){
+ S.xp=Math.max(0,Number(S.xp)||0)+(correct?10:3);
+ save();
+}
+function badgeList(){
+ const z=stats(),x=xpState();
+ return [
+  {name:"İlk Adım",desc:"İlk sorunu çöz",ok:z.total>=1},
+  {name:"10 Soru",desc:"Toplam 10 soru çöz",ok:z.total>=10},
+  {name:"50 Soru",desc:"Toplam 50 soru çöz",ok:z.total>=50},
+  {name:"100 XP",desc:"100 deneyim puanına ulaş",ok:x.xp>=100},
+  {name:"3 Gün Seri",desc:"Üç gün üst üste çalış",ok:z.streak>=3},
+  {name:"10 Gün Seri",desc:"On gün üst üste çalış",ok:z.streak>=10},
+  {name:"Usta Tekrarcı",desc:"Yanlış defterindeki bir soruyu doğru çöz",ok:(S.recovered||0)>=1}
+ ];
+}
+
+function shell(titleText="LGS Matematik",showHomeNav=true){
+ stopTimers();
+ m.innerHTML="";
+ window.scrollTo(0,0);
+ const bar=head("bar");
+ const h1=document.createElement("h1");h1.textContent=titleText;bar.append(h1);
+ const actions=head("bar-actions",bar);
+ if(activeSession){
+  const chip=document.createElement("span");
+  chip.className="session-chip";
+  chip.textContent=(activeSession.role==="founder"?"Kurucu: ":"Hesap: ")+activeSession.username;
+  actions.append(chip);
+ }
+ const tBtn=go(document.documentElement.getAttribute("data-theme")==="dark"?"☀️":"🌙",toggleTheme,actions);
+ tBtn.id="themeToggleBtn";
+ tBtn.setAttribute("aria-label","Tema değiştir");
+ const dots=go("⋮",()=>{menu.hidden=!menu.hidden;dots.setAttribute("aria-expanded",!menu.hidden)},actions);
+ dots.setAttribute("aria-label","Menü");dots.setAttribute("aria-expanded","false");
+
+ const menu=head("menu");menu.hidden=true;
+ const tabs=head("tabs",menu),list=head("list",menu);
+ const G={
+  "Çalış":[
+   ["Süreli deneme (20 soru / 40 dk)",()=>enhancedRun(mix(all).slice(0,20),true)],
+   ["Karışık 10 soru",()=>enhancedRun(mix(all).slice(0,10),false)],
+   ["Yeni nesil sorular",()=>enhancedRun(fresh,false)],
+   ["Şekilli sorular",()=>enhancedRun(figs,false)],
+   ["Yanlış defterim",wrongPage]
+  ],
+  "Konular":Object.keys(D).map(t=>{
+   const s=S.t[t];
+   return [t+(s?" ("+s[0]+"/"+(s[0]+s[1])+")":""),()=>enhancedRun(all.filter(x=>x.t===t),false)];
+  }),
+  "Ödev":[["Ödev çöz ya da oluştur",homeworkPage]],
+  "Gelişim":[["Netlerim",netsPage],["Raporum",reportPage],["Deneme karşılaştırması",comparisonPage]],
+  "Tekrar":[["Formül kartları",cardsPage],["Araçlar",extraHub]]
+ };
+ const bs=Object.keys(G).map(name=>go(name,()=>showTab(name),tabs));
+ function showTab(name){
+  bs.forEach(b=>b.className=b.textContent===name?"on":"");
+  list.innerHTML="";
+  G[name].forEach(([l,f])=>go(l,f,list));
+ }
+ showTab("Çalış");
+ if(showHomeNav)go("Ana ekran",home,menu,"main");
+ if(activeSession){
+  go("Çıkış yap ("+activeSession.username+")",logout,menu,"logout-btn");
+ }
+}
+
+function primaryNav(active){
+ const nav=head("primary-nav");
+ go("Ana Sayfa",home,nav,active==="home"?"active":"");
+ go("✦ Soru Bankası",questionBankPage,nav,"bank-tab"+(active==="bank"?" active":""));
+ return nav;
+}
+
+function home(){
+ shell("Ömer’in LGS Çalışma Alanı",false);
+ primaryNav("home");
+ const z=stats();
+ const days=Math.max(0,Math.ceil((new Date(2027,5,13)-new Date())/864e5));
+ const hero=el("section","","panel");
+ hero.style.cssText="background:linear-gradient(120deg,#173b67,#245b91);color:white;border:0;padding:22px";
+ hero.innerHTML="<div style='font-size:11px;font-weight:800;letter-spacing:1.2px;opacity:.8'>ÖMER’İN ÇALIŞMA SAYFASI</div><h2 style='color:white;font-size:25px;margin:8px 0'>Az az, düzenli düzenli. Her gün biraz daha ilerle.</h2><p style='color:#e4edf7;font-size:14px'>LGS’ye "+days+" gün kaldı (13 Haziran 2027). Bugünkü hedefini tamamlamayı unutma.</p>";
+ const today=document.createElement("div");today.style.cssText="display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap";
+ const count=document.createElement("div");count.innerHTML="<b style='font-size:25px'>"+z.today+"/10</b><div style='font-size:11px;opacity:.8'>Günlük soru hedefi</div>";
+ const bar=document.createElement("div");bar.style.cssText="flex:1;min-width:100px;height:8px;border-radius:20px;background:#ffffff44;overflow:hidden";
+ bar.innerHTML="<div style='height:100%;width:"+Math.min(100,z.today*10)+"%;background:#7dd3c7;border-radius:20px'></div>";
+ today.append(count,bar);hero.append(today);
+
+ const statsbox=head("metrics");
+ [[z.total,"Çözülen soru"],[z.accuracy+"%","Doğruluk oranı"],[z.streak+" gün","Çalışma serisi"],[xpState().xp+" XP","Deneyim puanı"]].forEach(([v,l])=>{
+  const a=document.createElement("div");a.className="metric";
+  a.innerHTML="<strong>"+v+"</strong><span>"+l+"</span>";statsbox.append(a);
+ });
+
+ const section=el("section","","panel");
+ el("h3","Hızlı erişim",null,null,section);
+ const quick=head("quickgrid",section);
+ [
+  ["Konu çalış","Konu seçerek pratik yap",topicPicker],
+  ["Günlük 10 soru","Kısa günlük çalışma",()=>enhancedRun(mix(all).slice(0,10),false)],
+  ["Deneme sınavı","20 soruluk süreli deneme",()=>enhancedRun(mix(all).slice(0,20),true)],
+  ["Yanlış defteri","Eksiklerini yeniden çöz",wrongPage],
+  ["Gelişim raporu","Başarı ve net takibi",netsPage],
+  ["Çalışma planı","Haftalık programın",planPage],
+  ["Seviye ve rozetler","XP ve başarı rozetleri",badgesPage],
+  ["Akıllı soru sistemi","Eksik konularına göre tekrar",adaptivePage],
+  ["Günlük görevler","Bugünün çalışma hedefleri",dailyTasksPage],
+  ["Konu anlatımları","Özetler ve çözümlü örnekler",lessonsPage],
+  ["Deneme karşılaştırması","Son denemelerini kıyasla",comparisonPage],
+  ["Tüm araçlar","Profil, ödev, yazdırma, koç",extraHub]
+ ].forEach(([t,d,f])=>{
+  const b=document.createElement("button");
+  b.innerHTML="<b>"+esc(t)+"</b><div style='font-size:12px;color:var(--muted);font-weight:450;margin-top:4px'>"+esc(d)+"</div>";
+  b.onclick=f;quick.append(b);
+ });
+
+ const weak=Object.entries(S.t||{}).map(([t,v])=>({t,rate:(v[0]+v[1])?v[0]/(v[0]+v[1]):1,n:v[0]+v[1]})).filter(x=>x.n).sort((a,b)=>a.rate-b.rate)[0];
+ const advice=el("section","","panel");
+ advice.innerHTML="<h3>Çalışma önerisi</h3>"+(weak?"<p><b>"+esc(weak.t)+"</b> konusunda doğruluk oranı %"+Math.round(weak.rate*100)+". Bu konuyu tekrar etmen faydalı olabilir.</p>":"<p>İlk sorularını çözmeye başladığında sistem sana konu bazlı çalışma önerileri sunacak.</p>");
+ go("Önerilen konuyu aç",()=>weak?enhancedRun(all.filter(x=>x.t===weak.t),false):topicPicker,advice,"main");
+}
+
+function questionBankPage(){
+ shell("Soru Bankası");primaryNav("bank");
+ el("p","Konunu seç, soruları sırayla çöz ve her adımda açıklamalı geri bildirim al.","muted");
+ const summary=el("section","","panel");
+ summary.innerHTML="<b style='font-size:25px;color:var(--blue)'>"+all.length+"</b><div class='muted'>Uygulamadaki toplam soru • özgün LGS tarzı pratik</div>";
+ const official=el("section","","panel");
+ official.innerHTML="<h3>Resmî kaynaklar</h3><p class='muted'>MEB’in yayımladığı örnek sorulara ve çevrim içi çalışma içeriklerine buradan ulaşabilirsin.</p><p><a href='https://mebi.eba.gov.tr/' target='_blank' rel='noopener'>MEBİ • LGS çalışma platformu ↗</a></p><p><a href='https://odsgm.meb.gov.tr/www/lgs-kapsamindaki-merkezi-sinava-yonelik-ornek-sorular-yayimlandi/icerik/1782/tr' target='_blank' rel='noopener'>MEB 2027 örnek soru duyurusu ↗</a></p>";
+ const search=xfield("Konu veya soru ara");
+ const grid=head("topic-grid");
+ function render(){
+  grid.innerHTML="";
+  const term=search.value.toLocaleLowerCase("tr-TR");
+  Object.keys(D).filter(t=>t.toLocaleLowerCase("tr-TR").includes(term)||all.some(x=>x.t===t&&x.q[0].toLocaleLowerCase("tr-TR").includes(term))).forEach(t=>{
+   const qs=all.filter(x=>x.t===t);
+   const btn=document.createElement("button");btn.className="topic-card";
+   const title=document.createElement("b");title.textContent=t;
+   const count=document.createElement("small");count.textContent=qs.length+" soru • Konuyu çözmeye başla";
+   btn.append(title,count);btn.onclick=()=>enhancedRun(qs,false);grid.append(btn);
+  });
+  if(!grid.children.length)grid.textContent="Bu aramayla eşleşen konu bulunamadı.";
+ }
+ search.addEventListener("input",render);render();
+ go("Tüm konulardan karışık çöz",()=>enhancedRun(all,false),m,"main");
+ go("20 soruluk deneme çöz (40 dk)",()=>enhancedRun(mix(all).slice(0,20),true));
+ go("40 soruluk deneme çöz (80 dk)",()=>enhancedRun(mix(all).slice(0,40),true));
+ go("Ana ekrana dön",home);
+}
+
+function enhancedRun(source,isExam=false,hw=null){
+ stopTimers();
+ const list=mix(source.slice()).map(item=>({
+  t:item.t,
+  q:item.q,
+  options:mix(item.q.slice(1,5))
+ }));
+ let index=0;
+ const marked=Array(list.length).fill(null);
+ const counted=Array(list.length).fill(false);
+ const totalMinutes=list.length*2;
+ const deadline=Date.now()+totalMinutes*60*1000;
+
+ function finish(){
+  stopTimers();
+  m.innerHTML="";window.scrollTo(0,0);
+  let correct=0,wrong=0,blank=0;
+  list.forEach((item,i)=>{
+   if(marked[i]===null)blank++;
+   else if(marked[i]===item.q[1])correct++;
+   else wrong++;
+  });
+  const net=(correct-wrong/3).toFixed(2);
+  if(isExam){
+   S.e=S.e||[];
+   S.e.push({date:day(),correct,wrong,blank,total:list.length,net:Number(net),source:list.length+" soruluk deneme"});
+   save();
+  }
+  if(hw){
+   S.h=S.h||[];
+   S.h.push(day()+", ödev "+hw+": "+correct+"/"+list.length);
+   save();
+  }
+  el("h1","Çalışma tamamlandı");
+  const panelBox=el("section","","panel");
+  panelBox.innerHTML="<h2 style='margin-top:0'>"+correct+" / "+list.length+" doğru</h2><p>Yanlış: "+wrong+" • Boş: "+blank+"</p>"+(isExam?"<p><b>Net:</b> "+net+"</p>":"");
+  el("p","Çözdüğün sorular ve açıklamaları aşağıda:","muted");
+  const misses=[];
+  list.forEach((item,i)=>{
+   const box=el("section","","answerbox");
+   const q=item.q;
+   const status=marked[i]===null?"Boş":marked[i]===q[1]?"Doğru işaretledin":"Senin cevabın: "+marked[i];
+   if(marked[i]!==q[1])misses.push(item);
+   box.innerHTML="<b>"+esc((i+1)+". "+q[0])+"</b><p>Doğru cevap: "+esc(q[1])+" • "+esc(status)+"</p><p class='muted'>"+esc(q[5]||"Çözüm açıklaması eklenmemiş.")+"</p>";
+   if(q[6]){const fig=document.createElement("div");fig.innerHTML=q[6];box.append(fig)}
+  });
+  if(misses.length)go("Yanlış/boş soruları tekrar çöz ("+misses.length+")",()=>enhancedRun(misses,false));
+  go("Soru bankasına dön",questionBankPage,m,"main");
+  go("Ana ekrana dön",home);
+ }
+
+ function show(){
+  m.innerHTML="";window.scrollTo(0,0);
+  if(index>=list.length){finish();return}
+  const item=list[index],q=item.q;
+  el("p",item.t,"pill");
+  const top=head("bar");
+  top.style.position="static";top.style.border="0";top.style.margin="6px 0";
+  el("b","Soru "+(index+1)+" / "+list.length,"",null,top);
+  if(isExam){
+   const tm=el("b",totalMinutes+":00","",null,top);
+   const tick=()=>{const sec=Math.max(0,Math.ceil((deadline-Date.now())/1000));tm.textContent=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");if(sec===0)finish()};
+   tick();
+   if(!activeTimer)activeTimer=setInterval(tick,500);
+  }
+  const progress=head("q-progress");
+  const fill=document.createElement("span");fill.style.width=((index+1)/list.length*100)+"%";progress.append(fill);
+  if(!isExam){
+   const details=document.createElement("details");details.className="answerbox";
+   details.innerHTML="<summary><b>Konu özeti</b></summary><p>"+esc(note[item.t]||"")+"</p>";
+   m.append(details);
+  }
+  el("p",q[0],"q");
+  if(q[6]){const figure=document.createElement("div");figure.innerHTML=q[6];m.append(figure)}
+
+  const labels=["A","B","C","D"];
+  item.options.forEach((option,j)=>{
+   const b=go(labels[j]+") "+option,()=>{
+    if(marked[index]!==null)return;
+    marked[index]=option;
+    const isCorrect=option===q[1];
+    awardXP(isCorrect);
+    if(!counted[index]){
+     counted[index]=true;
+     const s=S.t[item.t]=S.t[item.t]||[0,0];s[isCorrect?0:1]++;
+     S.g=S.g||{};S.g[day()]=(S.g[day()]||0)+1;
+     const wasWrong=(S.w||[]).includes(q[0]);
+     if(isCorrect&&wasWrong)S.recovered=(S.recovered||0)+1;
+     S.w=(S.w||[]).filter(x=>x!==q[0]);
+     if(!isCorrect)S.w.push(q[0]);
+     save();
+    }
+    show();
+   },m,"answer-choice");
+   if(marked[index]!==null){
+    b.disabled=true;
+    if(option===q[1])b.classList.add("ok");
+    else if(option===marked[index])b.classList.add("no");
+   }
+  });
+
+  const feedback=el("section","","answerbox");
+  if(marked[index]!==null){
+   feedback.innerHTML="<b>"+(marked[index]===q[1]?"Doğru cevap!":"Doğru cevap: "+esc(q[1]))+"</b><p>"+esc(q[5]||"")+"</p>";
+  }else{
+   feedback.textContent="Cevabını seçtiğinde açıklama burada görünecek.";
+  }
+
+  attachScratchpad(m);
+
+  const nav=head("q-nav");
+  go("← Önceki",()=>{if(index>0){index--;show()}},nav,"prev-q").disabled=index===0;
+  if(marked[index]===null){
+   go("Boş geç",()=>{index++;show()},nav);
+  }
+  go(index===list.length-1?"Sonuçları gör":"Sonraki →",()=>{if(marked[index]!==null||isExam){index++;show()}},nav,"next-q").disabled=marked[index]===null&&!isExam;
+  go("Çalışmayı bitir",finish);
+ }
+ show();
+}
+
+function topicPicker(){
+ shell("Konu seç");
+ el("p","Çalışmak istediğin konuyu seç. Sorular karışık sırayla gelir.","muted");
+ Object.keys(D).forEach(t=>{
+  const v=(S.t||{})[t]||[0,0],n=v[0]+v[1],rate=n?Math.round(v[0]/n*100):null;
+  go(t+(rate===null?"":" • %"+rate+" başarı"),()=>enhancedRun(all.filter(x=>x.t===t),false),m,"choice");
+ });
+ go("Karışık 10 soru",()=>enhancedRun(mix(all).slice(0,10),false));
+ go("Ana ekrana dön",home);
+}
+
+function wrongPage(){
+ shell("Yanlış defterim");
+ const a=all.filter(x=>(S.w||[]).includes(x.q[0]));
+ if(a.length){
+  el("p",a.length+" soru tekrar bekliyor. Doğru yanıtladığın sorular listeden çıkar.","muted");
+  go("Tekrarı başlat",()=>enhancedRun(a,false),m,"main");
+ }else{
+  el("p","Şimdilik tekrar etmen gereken soru yok. Yanlış yaptığın sorular burada birikir.","s");
+  go("Konu çalış",topicPicker);
+ }
+ go("Ana ekrana dön",home);
+}
+
+function homeworkPage(){
+ shell("Ödev sistemi");
+ const c=field("Gelen ödev kodu","text");
+ const w=el("p","");
+ go("Ödevi çöz",()=>{
+  const parts=c.value.trim().split("-").map(Number);
+  const [k,n,s]=parts,T=Object.keys(D);
+  if(!(k>=0&&k<=T.length&&n>0&&s>0)){w.textContent="Kod hatalı. Örnek: 2-5-4821";return}
+  const pool=k?all.filter(x=>x.t===T[k-1]):all.slice();
+  const r=rnd(s);
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  enhancedRun(pool.slice(0,n),false,c.value.trim());
+ },m,"main");
+ el("p","Ödev oluştur: konuyu ve soru sayısını seç, çıkan kodu öğrencine gönder.","s");
+ const sel=document.createElement("select");
+ ["Karışık",...Object.keys(D)].forEach((t,i)=>sel.add(new Option(t,i)));
+ sel.style.cssText="width:100%;margin:4px 0 8px";m.append(sel);
+ const n=field("Soru sayısı");n.value=5;
+ const out=el("b","");
+ go("Kod oluştur",()=>{out.textContent="Kod: "+sel.value+"-"+(Math.max(1,Math.min(40,parseInt(n.value)||5)))+"-"+(1+Math.floor(Math.random()*9999))});
+ go("Ana ekrana dön",home);
+}
+
+function growthGraph(parent){
+ const g=S.g||{},vals=Array.from({length:7},(_,i)=>g[day(6-i)]||0);
+ const max=Math.max(10,...vals),wrap=document.createElement("div");
+ wrap.style.cssText="display:flex;align-items:flex-end;gap:8px;height:150px;padding:12px 4px 4px;border-bottom:1px solid var(--line)";
+ vals.forEach((v,i)=>{
+  const col=document.createElement("div");col.style.cssText="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px";
+  const num=document.createElement("small");num.className="muted";num.textContent=v;
+  const bar=document.createElement("div");bar.style.cssText="width:100%;max-width:34px;height:"+Math.max(3,v/max*100)+"%;background:linear-gradient(180deg,#2dd4bf,#173b67);border-radius:6px 6px 2px 2px";
+  const label=document.createElement("small");label.className="muted";
+  label.textContent=["P","S","Ç","P","C","C","P"][new Date(day(6-i)+"T12:00:00").getDay()===0?6:new Date(day(6-i)+"T12:00:00").getDay()-1];
+  col.append(num,bar,label);wrap.append(col);
+ });
+ parent.append(wrap);
+}
+
+function netsPage(){
+ shell("Gelişim ve net takibi");
+ const z=stats(),met=head("metrics");
+ [[z.total,"Çözülen soru"],[z.correct,"Doğru"],[z.wrong,"Yanlış"],[z.accuracy+"%","Başarı"]].forEach(([v,l])=>{
+  const a=document.createElement("div");a.className="metric";a.innerHTML="<strong>"+v+"</strong><span>"+l+"</span>";met.append(a);
+ });
+ el("h3","Konu performansı");
+ Object.keys(D).forEach(t=>{
+  const v=(S.t||{})[t]||[0,0],n=v[0]+v[1],rate=n?Math.round(v[0]/n*100):0;
+  const a=el("section","","answerbox");
+  a.innerHTML="<b>"+esc(t)+"</b><span class='muted' style='float:right'>"+(n?rate+"%":"Veri yok")+"</span><div class='progress'><i style='width:"+rate+"%'></i></div><small class='muted'>"+v[0]+" doğru • "+v[1]+" yanlış</small>";
+ });
+ el("h3","Son 7 gün • günlük soru grafiği");
+ growthGraph(el("section","","panel"));
+ const exams=examsNormalized();
+ el("h3","Son denemeler");
+ el("p",exams.length?exams.slice(-8).reverse().map(e=>e.date+": "+e.net.toFixed(2)+" net ("+e.source+")").join(" • "):"Henüz deneme kaydı yok.","s");
+ const a=field("Kâğıt denemesi doğru sayısı"),b=field("Kâğıt denemesi yanlış sayısı"),msg=el("p","");
+ go("Neti kaydet",()=>{
+  const x=Number(a.value),y=Number(b.value);
+  if(a.value===""||b.value===""||x<0||y<0||x+y>20||!Number.isInteger(x)||!Number.isInteger(y)){
+   msg.textContent="0–20 arasında tam sayı gir; doğru ve yanlış toplamı 20'yi geçmesin.";return;
+  }
+  S.e=S.e||[];
+  S.e.push({date:day(),correct:x,wrong:y,blank:20-x-y,total:20,net:Number((x-y/3).toFixed(2)),source:"manuel"});
+  save();netsPage();
+ });
+ go("Ana ekrana dön",home);
+}
+
+function reportPage(){
+ shell("Çalışma raporum");
+ const z=stats(),exams=examsNormalized();
+ const x=el("textarea","");x.readOnly=true;x.style.height="280px";
+ x.value="LGS MATEMATİK ÇALIŞMA RAPORU\nTarih: "+day()+"\nÇözülen: "+z.total+"\nDoğru: "+z.correct+"\nYanlış: "+z.wrong+"\nBaşarı: %"+z.accuracy+"\nÇalışma serisi: "+z.streak+" gün\n\nKONU ANALİZİ\n"+(Object.entries(S.t||{}).map(([t,v])=>t+": "+v[0]+" doğru, "+v[1]+" yanlış").join("\n")||"Henüz soru çözülmedi.")+"\n\nDENEMELER\n"+(exams.slice(-10).map(e=>e.date+": "+e.net.toFixed(2)+" net ("+e.source+")").join("\n")||"Kayıt yok");
+ go("Raporu kopyala",()=>{
+  x.select();
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x.value).then(()=>alert("Rapor kopyalandı."),()=>alert("Metni seçip kopyalayabilirsin."));
+  else alert("Metni seçip kopyalayabilirsin.");
+ },m,"main");
+ go("Ana ekrana dön",home);
+}
+
+function comparisonPage(){
+ shell("Deneme karşılaştırması");
+ const exams=examsNormalized();
+ if(!exams.length)panel("Henüz deneme kaydı yok","20 soruluk denemeyi tamamladığında veya net girdiğinde sonuçların burada karşılaştırılacak.");
+ else{
+  const latest=exams.slice(-5).reverse();
+  const box=el("section","","panel");
+  latest.forEach(e=>{
+   const row=document.createElement("div");
+   row.style.cssText="padding:10px 0;border-bottom:1px solid var(--line)";
+   const ratio=e.correct!==null?e.correct+"/"+e.total+" doğru • ":"";
+   row.innerHTML="<b>"+esc(e.date)+" • "+esc(ratio)+e.net.toFixed(2)+" net</b><p class='muted'>Kaynak: "+esc(e.source)+"</p>";
+   box.append(row);
+  });
+  if(exams.length>=2){
+   const prev=exams[exams.length-2],curr=exams[exams.length-1],delta=curr.net-prev.net;
+   panel("Son iki deneme","Net değişimi: "+(delta>0?"+":"")+delta.toFixed(2));
+  }
+ }
+ go("Yeni 20 soruluk deneme (40 dk)",()=>enhancedRun(mix(all).slice(0,20),true),m,"main");
+ go("Ana ekrana dön",home);
+}
+
+function badgesPage(){
+ shell("Seviyem ve rozetlerim");
+ const x=xpState();
+ const box=el("section","","panel");
+ box.innerHTML="<div class='pill'>SEVİYE "+x.level+"</div><h2 style='margin:8px 0'>"+x.xp+" XP</h2><p class='muted'>Bir sonraki seviyeye "+x.next+" XP kaldı.</p><div class='progress'><i style='width:"+x.into+"%'></i></div>";
+ el("h3","Rozet koleksiyonu");
+ badgeList().forEach(b=>{
+  const a=el("section","","answerbox");
+  a.innerHTML="<b>"+(b.ok?"🏅 ":"🔒 ")+esc(b.name)+"</b><p class='muted'>"+esc(b.desc)+"</p>";
+ });
+ go("Geri",home);
+}
+
+function cardsPage(){
+ shell("Formül kartları");
+ el("p","Kartı çevirmek için dokun.","s");
+ for(const t in note){
+  const b=go(t,()=>b.textContent=b.textContent===t?note[t]:t);
+ }
+ go("Ana ekrana dön",home);
+}
+
+function adaptivePage(){
+ shell("Akıllı soru sistemi");
+ const rows=Object.keys(D).map(t=>{const v=(S.t||{})[t]||[0,0],n=v[0]+v[1];return {t,n,rate:n?v[0]/n:null}}).sort((a,b)=>(a.rate??1)-(b.rate??1));
+ const weak=rows.filter(x=>x.n>=1).slice(0,3);
+ if(!weak.length)panel("Henüz yeterli veri yok","Önce birkaç farklı konudan soru çöz.");
+ else{
+  weak.forEach(x=>{
+   const a=el("section","","answerbox");
+   a.innerHTML="<b>"+esc(x.t)+"</b><p class='muted'>"+x.n+" cevap • %"+Math.round(x.rate*100)+" doğruluk</p>";
+   go("Bu konudan 10 soru çöz",()=>enhancedRun(mix(all.filter(q=>q.t===x.t)).slice(0,10),false),a);
+  });
+  const names=weak.map(x=>x.t);
+  go("Eksik konulardan karışık 15 soru",()=>enhancedRun(mix(all.filter(q=>names.includes(q.t))).slice(0,15),false),m,"main");
+ }
+ go("Ana sayfa",home);
+}
+
+function dailyTasksPage(){
+ shell("Günlük görevler");
+ S.daily=S.daily||{};const key=day();S.daily[key]=S.daily[key]||{};
+ const tasks=[
+  {id:"warm",title:"Isınma turu",desc:"5 matematik sorusu çöz",done:()=>stats().today>=5,run:()=>enhancedRun(mix(all).slice(0,5),false)},
+  {id:"focus",title:"Konuya odaklan",desc:"Seçtiğin bir konudan 5 soru çöz",done:()=>!!S.daily[key].focus,run:topicPicker},
+  {id:"review",title:"Yanlışları gözden geçir",desc:"Yanlış defterini kontrol et",done:()=>!!S.daily[key].review,run:()=>{S.daily[key].review=true;save();wrongPage()}}
+ ];
+ tasks.forEach(t=>{
+  const a=el("section","","answerbox");
+  const complete=t.done();
+  a.innerHTML="<b>"+(complete?"✓ ":"○ ")+esc(t.title)+"</b><p class='muted'>"+esc(t.desc)+"</p>";
+  if(!complete)go("Göreve başla",()=>{if(t.id==="focus"){S.daily[key].focus=true;save()}t.run()},a);
+ });
+ const count=tasks.filter(t=>t.done()).length;
+ panel("Bugünkü ilerleme",count+" / "+tasks.length+" görev tamamlandı.");
+ go("Ana sayfa",home);
+}
+
+function lessonsPage(){
+ shell("Konu anlatımları");
+ const area=el("div","");
+ Object.keys(D).forEach(t=>go(t,()=>{
+  area.innerHTML="";
+  const box=el("section","","panel");
+  el("h3",t,null,null,box);
+  el("p",note[t]||"","s",null,box);
+  all.filter(x=>x.t===t).slice(0,3).forEach((item,i)=>{
+   const ex=el("section","","answerbox");
+   ex.innerHTML="<b>"+esc((i+1)+". "+item.q[0])+"</b><p class='muted'>Çözüm: "+esc(item.q[5]||"")+"</p>";
+   box.append(ex);
+  });
+  go("Bu konudan soru çöz",()=>enhancedRun(all.filter(x=>x.t===t),false),box,"main");
+ },area));
+ go("Ana sayfa",home);
+}
+
+function extraHub(){
+ shell("Çalışma araçları");
+ [
+  ["Öğrenci profilim",profilePage,"Hedef ve kişisel bilgiler"],
+  ["Haftalık çalışma planı",planPage,"Günlük konu ve soru hedefleri"],
+  ["Favori sorularım",favoritesPage,"Kaydettiğin sorular"],
+  ["Soru ara ve favorile",searchQuestions,"Soru bankasında arama"],
+  ["LGS 40 soruluk deneme (80 dk)",()=>enhancedRun(mix(all).slice(0,40),true),"40 soruluk simülasyon"],
+  ["Yazdırılabilir çalışma kâğıdı",printPage,"Seçili konulardan çıktı al"],
+  ["Matematik koçu",coachPage,"Formül ve çözüm desteği"],
+  ["Öğretmen / içerik araçları",teacherPage,"Soru ekle, hata bildir, yedekle"],
+  ["Veri yönetimi",toolsPage,"Yedekle, geri yükle, sıfırla"]
+ ].forEach(([t,f,d])=>{
+  const a=el("section","","answerbox");
+  a.innerHTML="<b>"+esc(t)+"</b><p class='muted'>"+esc(d)+"</p>";
+  go("Aç",f,a);
+ });
+ go("Ana ekrana dön",home);
+}
+
+function profilePage(){
+ shell("Öğrenci profilim");
+ S.profile=S.profile||{};
+ const n=xfield("Ad veya rumuz","text",S.profile.name||"");
+ const goal=xfield("LGS hedef neti","number",S.profile.goal||"");
+ const school=xfield("Okul / sınıf","text",S.profile.school||"");
+ const p=el("p","Bilgiler bu tarayıcıda saklanır.","muted");
+ go("Profili kaydet",()=>{S.profile={name:n.value.trim(),goal:goal.value,school:school.value.trim()};save();p.textContent="Profil kaydedildi."},m,"main");
+ go("Geri",extraHub);
+}
+
+function planPage(){
+ shell("Haftalık çalışma planı");
+ S.plan=S.plan||{};
+ const days=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
+ const topics=Object.keys(D);
+ days.forEach((dayName,i)=>{
+  const box=el("section","","answerbox");
+  el("b",dayName,null,null,box);
+  const sel=document.createElement("select");topics.forEach(t=>sel.add(new Option(t,t)));
+  sel.value=S.plan[i]?.topic||topics[i%topics.length];sel.style.width="100%";
+  const num=document.createElement("input");num.type="number";num.min="1";num.max="100";num.value=S.plan[i]?.count||"15";num.style.width="100%";
+  box.append(sel,num);
+  const sync=()=>{S.plan[i]={topic:sel.value,count:Math.max(1,Math.min(100,Number(num.value)||15))};save()};
+  sel.onchange=sync;num.onchange=sync;
+  go("Bu günün çalışmasını başlat",()=>{sync();enhancedRun(mix(all.filter(x=>x.t===sel.value)).slice(0,S.plan[i].count),false)},box);
+ });
+ go("Geri",extraHub);
+}
+
+function favoritesPage(){
+ shell("Favori sorularım");
+ const fav=S.fav||[],found=all.filter(x=>fav.includes(x.q[0]));
+ if(!found.length)el("p","Henüz favori sorun yok.","s");
+ else{
+  go("Favorileri çöz",()=>enhancedRun(found,false),m,"main");
+  found.forEach(x=>{
+   const b=el("section","","answerbox");b.textContent=x.t+" — "+x.q[0];
+   go("Favorilerden çıkar",()=>{S.fav=(S.fav||[]).filter(v=>v!==x.q[0]);save();favoritesPage()},b);
+  });
+ }
+ go("Geri",extraHub);
+}
+
+function searchQuestions(){
+ shell("Soru ara ve favorile");
+ const inp=xfield("Soru veya konu ara");const area=el("div","");
+ function render(){
+  area.innerHTML="";const q=inp.value.toLocaleLowerCase("tr-TR");
+  all.filter(x=>(x.q[0]+" "+x.t).toLocaleLowerCase("tr-TR").includes(q)).slice(0,80).forEach(x=>{
+   const b=el("section","","answerbox",null,area);
+   el("p",x.t+" — "+x.q[0],null,null,b);
+   const yes=(S.fav||[]).includes(x.q[0]);
+   go(yes?"★ Favoriden çıkar":"☆ Favoriye ekle",()=>{S.fav=S.fav||[];if(yes)S.fav=S.fav.filter(v=>v!==x.q[0]);else S.fav.push(x.q[0]);save();render()},b);
+   go("Bu soruyu çöz",()=>enhancedRun([x],false),b);
+  });
+ }
+ inp.oninput=render;render();
+ go("Geri",extraHub);
+}
+
+function printPage(){
+ shell("Yazdırılabilir çalışma kâğıdı");
+ const sel=document.createElement("select");Object.keys(D).forEach(t=>sel.add(new Option(t,t)));sel.style.width="100%";m.append(sel);
+ const num=xfield("Soru sayısı","number","10");
+ const answer=document.createElement("input");answer.type="checkbox";
+ const lab=el("label","Cevap anahtarı eklensin");lab.prepend(answer);
+ go("Önizle ve yazdır",()=>{
+  const qs=mix(all.filter(x=>x.t===sel.value)).slice(0,Math.max(1,Math.min(40,Number(num.value)||10)));
+  const w=window.open("","_blank");if(!w){alert("Yazdırma penceresi engellendi.");return}
+  w.document.write("<html lang='tr'><head><meta charset='utf-8'><title>LGS Matematik</title><style>body{font:15px Arial;margin:28px}li{margin:18px 0}</style></head><body><h1>LGS Matematik — "+esc(sel.value)+"</h1><ol>"+qs.map(x=>"<li>"+esc(x.q[0])+"<div>A) "+esc(x.q[1])+"  B) "+esc(x.q[2])+"  C) "+esc(x.q[3])+"  D) "+esc(x.q[4])+"</div></li>").join("")+"</ol>"+(answer.checked?"<h2>Cevap anahtarı</h2><p>"+qs.map((x,i)=>(i+1)+") "+["A","B","C","D"][x.q.slice(1,5).indexOf(x.q[1])]).join("  ")+"</p>":"")+"</body></html>");
+  w.document.close();w.focus();w.print();
+ },m,"main");
+ go("Geri",extraHub);
+}
+
+function coachPage(){
+ shell("Matematik koçu");
+ el("p","Çevrim dışı formül ve örnek çözüm yardımcısı.","s");
+ const sel=document.createElement("select");Object.keys(D).forEach(t=>sel.add(new Option(t,t)));sel.style.width="100%";m.append(sel);
+ const result=el("section","","answerbox");
+ const explain=()=>{result.textContent=(note[sel.value]||"")+"\n\nÖrnekler:\n"+D[sel.value].slice(0,3).map(q=>"• "+q[0]+"\nÇözüm: "+q[5]).join("\n\n")};
+ sel.onchange=explain;explain();
+ go("Seçili konudan çalış",()=>enhancedRun(mix(all.filter(x=>x.t===sel.value)).slice(0,5),false),m,"main");
+ go("Geri",extraHub);
+}
+
+function teacherPage(){
+ shell("Öğretmen / içerik araçları");
+ const topic=document.createElement("select");Object.keys(D).forEach(t=>topic.add(new Option(t,t)));topic.style.width="100%";m.append(topic);
+ const question=xfield("Soru metni"),correct=xfield("Doğru cevap"),w1=xfield("Yanlış seçenek 1"),w2=xfield("Yanlış seçenek 2"),w3=xfield("Yanlış seçenek 3"),solution=xarea("Çözüm açıklaması");
+ const msg=el("p","");
+ go("Soruyu ekle",()=>{
+  const vals=[question.value.trim(),correct.value.trim(),w1.value.trim(),w2.value.trim(),w3.value.trim()];
+  if(vals.some(v=>!v)||new Set(vals.slice(1)).size!==4){msg.textContent="Soru ve birbirinden farklı dört seçenek gir.";return}
+  S.custom=S.custom||[];
+  const q=[...vals,solution.value.trim()];
+  S.custom.push({t:topic.value,q});
+  D[topic.value].push(q);all.push({t:topic.value,q});
+  save();msg.textContent="Soru eklendi ve kalıcı olarak kaydedildi.";
+  [question,correct,w1,w2,w3,solution].forEach(x=>x.value="");
+ },m,"main");
+ const issue=xarea("Soru hatası / içerik düzeltme bildirimi");
+ go("Hata bildirimini kaydet",()=>{S.issues=S.issues||[];S.issues.push({date:new Date().toISOString(),text:issue.value});save();msg.textContent="Bildirim kaydedildi."});
+ go("Geri",extraHub);
+}
+
+function toolsPage(){
+ shell("Çalışma araçları");
+ const box=el("section","","panel");
+ go("Verilerimi yedekle (JSON)",()=>{
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="lgs-matematik-yedek-"+day()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ },box);
+ const inp=document.createElement("input");inp.type="file";inp.accept=".json,application/json";inp.style.width="100%";box.append(inp);
+ go("Yedekten geri yükle",()=>{
+  const f=inp.files&&inp.files[0];if(!f){alert("Önce bir JSON dosyası seç.");return}
+  const r=new FileReader();r.onload=()=>{
+   try{const x=JSON.parse(r.result);if(!x||typeof x!=="object"||Array.isArray(x))throw 0;S=Object.assign({t:{},w:[],custom:[]},x);save();alert("Yedek geri yüklendi.");location.reload()}
+   catch(e){alert("Dosya okunamadı veya geçersiz.")}
+  };r.readAsText(f);
+ },box);
+ go("Çalışma verilerini sıfırla",()=>{
+  if(!confirm("Tüm çalışma verilerin silinsin mi? Sayfa yenilenecek."))return;
+  S={t:{},w:[],g:{},e:[],h:[],xp:0,recovered:0,custom:[],issues:[],fav:[],daily:{},plan:{},profile:{}};
+  save();location.reload();
+ },box);
+ go("Geri",extraHub);
+}
+
+function authScreen(message="",mode="login"){
+ stopTimers();
+ document.body.innerHTML="";
+ const wrap=document.createElement("div");
+ wrap.style.cssText="min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(145deg,#102b4d,#173b67 55%,#0f766e)";
+ const card=document.createElement("div");
+ card.style.cssText="width:min(440px,100%);background:var(--card);color:var(--ink);border-radius:22px;padding:26px;box-shadow:0 22px 65px rgba(6,23,43,.4)";
+ const signup=mode==="signup";
+ card.innerHTML="<div style='font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:900'>ÖMER’İN LGS ÇALIŞMA ALANI</div><h1>"+(signup?"Hesap oluştur":"Tekrar hoş geldin")+"</h1><p class='muted'>"+(signup?"Kendine bir hesap aç, kaldığın yerden devam et.":"Çalışmana devam etmek için giriş yap.")+"</p><p style='color:#b42335;font-size:13px;min-height:18px'>"+esc(message)+"</p><form id='authForm'><label>Kullanıcı adı</label><input id='authUser' autocomplete='username' minlength='3' maxlength='24' required style='width:100%;margin:6px 0 12px'><label>Şifre</label><input id='authPass' type='password' autocomplete='"+(signup?"new-password":"current-password")+"' minlength='6' required style='width:100%;margin:6px 0 12px'><label style='display:flex;align-items:center;gap:8px'><input id='authRemember' type='checkbox' "+(signup?"checked":"")+"> Beni hatırla</label><button class='main' type='submit'>"+(signup?"Kaydol":"Giriş yap")+"</button></form><button id='authToggle'>"+(signup?"Zaten hesabın var mı? Giriş yap":"Hesabın yok mu? Kaydol")+"</button><p class='muted' style='font-size:11px;margin-top:14px'>Not: Hesap bilgileri şu an bu tarayıcıda saklanır.</p>";
+ wrap.append(card);document.body.append(wrap);
+ document.getElementById("authToggle").onclick=()=>authScreen("",signup?"login":"signup");
+ document.getElementById("authForm").onsubmit=async e=>{
+  e.preventDefault();
+  const username=document.getElementById("authUser").value.trim().toLowerCase();
+  const password=document.getElementById("authPass").value;
+  const remember=document.getElementById("authRemember").checked;
+  const accounts=readAccounts();
+  const hash=await hashPass(password);
+  if(signup){
+   if(accounts[username]){authScreen("Bu kullanıcı adı zaten kayıtlı.","signup");return}
+   const role=Object.keys(accounts).length===0?"founder":"student";
+   accounts[username]={hash,role,created:Date.now()};
+   writeAccounts(accounts);
+  }else{
+   const a=accounts[username];
+   if(!a||a.hash!==hash){authScreen("Kullanıcı adı veya şifre hatalı.","login");return}
+  }
+  const session={username,role:accounts[username].role||"student"};
+  if(remember){localStorage.setItem(SESSION_KEY,JSON.stringify(session));sessionStorage.removeItem(SESSION_KEY)}
+  else{sessionStorage.setItem(SESSION_KEY,JSON.stringify(session));localStorage.removeItem(SESSION_KEY)}
+  location.reload();
+ };
+}
+
+(function installBackHandler(){
+ if(window.__lgsBackHandlerInstalled)return;
+ window.__lgsBackHandlerInstalled=true;
+ history.replaceState({lgsApp:true},"",location.href);
+ history.pushState({lgsApp:true,guard:true},"",location.href);
+ window.addEventListener("popstate",()=>{
+  if(getSession())home();
+  history.pushState({lgsApp:true,guard:true},"",location.href);
+ });
+})();
+
+if(!activeSession){authScreen()}else{home()}
+</script></body></html>
